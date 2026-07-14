@@ -1,0 +1,22 @@
+.assistant-grid {
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  gap: 70px;
+}
+
+.assistant-copy h2 {
+  font-size: clamp(42px, 3.8vw, 52px);
+  line-height: 1.38;
+  text-wrap: pretty;
+}
+
+@media (max-width: 960px) {
+  .assistant-grid { grid-template-columns: 1fr; gap: 50px; }
+}
+
+@media (max-width: 720px) {
+  .assistant-copy h2 {
+    font-size: 32px;
+    line-height: 1.46;
+    text-wrap: pretty;
+  }
+}

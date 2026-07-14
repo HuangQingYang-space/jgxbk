@@ -1,0 +1,119 @@
+/* Readability pass */
+body { font-size: 17px; }
+.hero-lead, .assistant-copy > p:last-of-type, .section-intro > p, .answer-lead { font-size: 15px; }
+.prompt-chips button { min-height: 40px; padding-inline: 17px; font-size: 13px; }
+.answer-heading > span, .reference-pill { font-size: 11px; }
+.interest-grid button > span { font-size: 10px; }
+.interest-grid strong { font-size: 22px; }
+.interest-grid small { font-size: 12px; line-height: 1.72; }
+.fact-grid h3 { font-size: 13px; }
+.fact-grid p { font-size: 12px; line-height: 1.85; }
+.faq-list summary strong { font-size: 16px; }
+.faq-list details p { font-size: 14px; }
+.faq-list details button { font-size: 12px; }
+.source-links strong { font-size: 24px; }
+
+/* Answer cards: larger copy, calmer scrollbar, explicit close action */
+.answer-modal { scrollbar-width: none; }
+.answer-modal::-webkit-scrollbar { width: 0; height: 0; }
+.modal-close { width: auto; min-width: 58px; padding: 0 14px; border-radius: 999px; font-size: 0; }
+.modal-close::after { content: "关闭"; font-size: 12px; font-weight: 800; }
+.answer-modal .kicker { padding-right: 72px; font-size: 11px; }
+.modal-lead { font-size: 16px; line-height: 1.95; }
+.modal-columns article > span { font-size: 11px; }
+.modal-columns h3 { font-size: 24px; }
+.modal-columns li { font-size: 14px; line-height: 1.85; }
+.modal-update strong { font-size: 13px; }
+.modal-update p { font-size: 13px; line-height: 1.8; }
+.modal-footer small { font-size: 12px; }
+.modal-footer a { font-size: 12px; }
+
+/* Student submissions: manual controls plus gentle auto-step */
+.student-gallery-head { display: grid; grid-template-columns: minmax(280px, 1fr) minmax(280px, 470px) auto; align-items: end; }
+.student-gallery-head > p { font-size: 14px; }
+.student-gallery-tools { display: grid; justify-items: end; gap: 12px; }
+.submission-button { min-height: 42px; padding: 0 18px; border: 1px solid var(--red); color: white; background: var(--red); font-size: 12px; font-weight: 800; cursor: pointer; }
+.student-gallery-nav { display: flex; align-items: center; gap: 9px; color: var(--ink-soft); }
+.student-gallery-nav button { display: grid; width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 50%; place-items: center; color: var(--red); background: var(--white); font-size: 16px; cursor: pointer; }
+.student-gallery-nav span { font-size: 11px; }
+.student-strip { overflow-x: auto; scroll-behavior: smooth; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.student-strip::-webkit-scrollbar { display: none; }
+.student-track { animation: none; }
+.student-track figure { scroll-snap-align: start; }
+.student-track blockquote { font-size: 14px; }
+.student-track small, .submission-note { font-size: 11px; }
+
+/* Replace the former placeholder map with three official-name abstractions. */
+.map-section > .map-grid { display: none; }
+.refined-map-grid { display: grid; width: min(1180px, calc(100% - 48px)); margin: 0 auto; grid-template-columns: minmax(0, 1.12fr) minmax(330px, .88fr); align-items: center; gap: 78px; }
+.refined-map-panel { min-width: 0; }
+.refined-map-tabs { display: grid; margin-bottom: 14px; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.refined-map-tabs button { min-height: 74px; padding: 13px 14px; border: 1px solid var(--line); color: var(--ink); background: var(--paper); text-align: left; cursor: pointer; transition: border-color .2s ease, color .2s ease, background .2s ease, transform .2s ease; }
+.refined-map-tabs button:hover { transform: translateY(-2px); }
+.refined-map-tabs button.active { border-color: var(--red); color: white; background: var(--red); }
+.refined-map-tabs strong, .refined-map-tabs small { display: block; }
+.refined-map-tabs strong { font-family: "Songti SC", "STSong", serif; font-size: 17px; }
+.refined-map-tabs small { margin-top: 6px; color: var(--ink-soft); font-size: 10px; line-height: 1.45; }
+.refined-map-tabs button.active small { color: rgba(255,255,255,.7); }
+.refined-map-visual { position: relative; min-height: 515px; border: 1px solid rgba(159,48,37,.25); background: linear-gradient(135deg, rgba(246,238,222,.92), rgba(255,253,247,.95)); overflow: hidden; }
+.refined-map-visual::before { position: absolute; inset: 24px; border: 1px dashed rgba(159,48,37,.16); content: ""; }
+.refined-map-visual::after { position: absolute; top: 7%; left: 5%; width: 90%; height: 90%; background-image: radial-gradient(rgba(159,48,37,.14) 1px, transparent 1px); background-size: 23px 23px; content: ""; opacity: .55; }
+.map-water { position: absolute; z-index: 1; top: -14%; right: -10%; width: 38%; height: 128%; border-left: 2px solid rgba(64,129,140,.25); border-radius: 48%; background: rgba(112,180,190,.12); transform: rotate(7deg); }
+.map-road { position: absolute; z-index: 2; height: 10px; border-top: 1px solid rgba(121,81,61,.32); border-bottom: 1px solid rgba(121,81,61,.18); background: rgba(255,255,255,.65); transform-origin: left center; }
+.road-one { top: 73%; left: 5%; width: 80%; transform: rotate(-16deg); }
+.road-two { top: 14%; left: 45%; width: 68%; transform: rotate(98deg); }
+.road-three { top: 50%; left: 14%; width: 62%; transform: rotate(8deg); }
+.map-point { position: absolute; z-index: 4; display: grid; max-width: 150px; grid-template-columns: 14px 1fr; align-items: center; gap: 8px; color: var(--ink); animation: map-point-in .45s ease both; }
+.map-point i { display: block; width: 14px; height: 14px; border: 3px solid var(--white); border-radius: 50%; background: var(--red); box-shadow: 0 0 0 1px var(--red), 0 6px 16px rgba(84,23,17,.18); }
+.map-point b { padding: 7px 9px; border: 1px solid rgba(159,48,37,.22); color: var(--red-dark); background: rgba(255,253,247,.94); font-family: "Songti SC", "STSong", serif; font-size: 13px; line-height: 1.35; box-shadow: 0 8px 22px rgba(84,23,17,.08); }
+.map-point[data-kind="gate"] i { border-radius: 7px 7px 2px 2px; background: var(--brass); box-shadow: 0 0 0 1px #b67a31; }
+.map-point[data-kind="food"] i { background: #cc7330; box-shadow: 0 0 0 1px #cc7330; }
+.map-point[data-kind="sport"] i { background: #527a69; box-shadow: 0 0 0 1px #527a69; }
+.map-point[data-kind="venue"] i { background: #335e71; box-shadow: 0 0 0 1px #335e71; }
+.point-main-gate { top: 73%; left: 6%; }.point-main { top: 43%; left: 29%; }.point-public { top: 26%; left: 58%; }.point-field { top: 65%; left: 58%; }.point-north-gate { top: 8%; left: 74%; }.point-south-gate { top: 84%; left: 66%; }
+.point-humanities { top: 19%; left: 16%; }.point-business { top: 34%; left: 44%; }.point-science { top: 57%; left: 66%; }.point-biochem { top: 73%; left: 35%; }
+.point-library { top: 20%; left: 27%; }.point-activity { top: 40%; left: 58%; }.point-gym { top: 65%; left: 62%; }.point-north-food { top: 8%; left: 71%; }.point-mid-food { top: 50%; left: 22%; }.point-south-food { top: 81%; left: 48%; }
+.refined-map-visual > em { position: absolute; z-index: 5; right: 16px; bottom: 14px; color: rgba(75,27,22,.48); font-style: normal; font-size: 10px; }
+.refined-map-copy h2 { margin: 0; font-family: "Songti SC", "STSong", serif; font-size: clamp(48px, 5vw, 66px); line-height: 1.1; }
+.map-principle { margin: 13px 0 28px !important; color: var(--red) !important; font-family: "Songti SC", "STSong", serif; font-size: clamp(25px, 2.5vw, 34px) !important; font-weight: 700; line-height: 1.25 !important; }
+.refined-map-copy > p:not(.kicker):not(.map-principle) { color: var(--ink-soft); font-size: 15px; line-height: 1.95; }
+.refined-map-copy ol { display: grid; margin: 30px 0; padding: 0; gap: 12px; list-style: none; }
+.refined-map-copy li { display: grid; grid-template-columns: 38px 1fr; padding-bottom: 13px; border-bottom: 1px solid var(--line); align-items: center; font-size: 14px; }
+.refined-map-copy li span { color: var(--red); font-size: 11px; font-weight: 900; }
+.refined-map-copy a { display: inline-flex; padding: 14px 18px; color: white; background: var(--red); font-size: 13px; font-weight: 800; }
+@keyframes map-point-in { from { opacity: 0; transform: translateY(8px) scale(.96); } to { opacity: 1; transform: none; } }
+
+/* Portal directory readability */
+.portal-warning p, .site-main p { font-size: 14px; }
+.site-main small, .site-action > span, .directory-source p { font-size: 11px; }
+.site-main code, .site-action a, .site-action button, .directory-source a { font-size: 12px; }
+.site-meta b, .site-meta span { font-size: 10px; }
+
+@media (max-width: 960px) {
+  .student-gallery-head { grid-template-columns: 1fr auto; }
+  .student-gallery-head > p { grid-column: 1 / -1; }
+  .refined-map-grid { grid-template-columns: 1fr; gap: 45px; }
+}
+
+@media (max-width: 720px) {
+  body { font-size: 16px; }
+  .interest-grid strong { font-size: 19px; }
+  .interest-grid small { display: block; font-size: 11px; }
+  .student-gallery-head { grid-template-columns: 1fr; }
+  .student-gallery-tools { justify-items: start; }
+  .refined-map-grid { width: calc(100% - 28px); }
+  .refined-map-tabs { grid-template-columns: 1fr; }
+  .refined-map-tabs button { min-height: 60px; }
+  .refined-map-visual { min-height: 430px; }
+  .map-point { max-width: 116px; gap: 5px; }
+  .map-point b { padding: 6px 7px; font-size: 11px; }
+  .point-main-gate { left: 3%; }.point-main { left: 23%; }.point-public { left: 49%; }.point-field { left: 51%; }.point-north-gate { left: 63%; }.point-south-gate { left: 57%; }
+  .point-humanities { left: 8%; }.point-business { left: 35%; }.point-science { left: 56%; }.point-biochem { left: 26%; }
+  .point-library { left: 17%; }.point-activity { left: 49%; }.point-gym { left: 54%; }.point-north-food { left: 61%; }.point-mid-food { left: 12%; }.point-south-food { left: 39%; }
+  .refined-map-copy h2 { font-size: 45px; }
+  .map-principle { font-size: 25px !important; }
+  .modal-columns li { font-size: 14px; }
+  .modal-footer small, .modal-footer a { font-size: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) { .map-point { animation: none; } }

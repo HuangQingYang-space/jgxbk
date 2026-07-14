@@ -1,0 +1,16 @@
+node_modules/
+.next/
+.vinext/
+.wrangler/
+dist/
+out/
+.edgeone/
+*.log
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite3
+*.db
+.DS_Store
+Thumbs.db

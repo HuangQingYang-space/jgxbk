@@ -93,18 +93,6 @@ const answers: Answer[] = [
     keywords: ["行李", "准备", "照片", "证件", "床品", "快递", "档案"],
   },
   {
-    id: "map",
-    category: "校园地图",
-    question: "学校地图在哪里看？我们会不会做自己的地图？",
-    lead: "学校官网目前提供《厦门大学漳州校区平面图》，但页面发布时间为 2016 年。本站不会直接把旧图改造成“最新地图”，而会先逐点核验再发布学生版。",
-    sample: ["官方底图列出主楼群、图书馆、教学楼、生活区、食堂和校门等主要地点。", "旧图可以帮助理解校园整体结构，但商铺、服务点和部分通行规则可能已经变化。", "学生版地图将记录地点坐标、实地照片、核验日期和核验人。"],
-    actions: ["当前先打开官方地图了解整体方向", "到校后使用实时地图核对具体入口", "欢迎不同园区同学提交实地纠错"],
-    update: "学生版地图在至少两名同学实地核验同一地点后才上线；未核验点位不公开。",
-    source: "学校官网｜厦门大学漳州校区平面图",
-    sourceUrl: "https://www.xujc.com/info/kx4yyd4o.html",
-    keywords: ["地图", "教学楼", "食堂", "宿舍区", "校门", "位置"],
-  },
-  {
     id: "course",
     category: "选课学习",
     question: "第一学期要抢很多课吗？英语要分班考吗？",
@@ -118,13 +106,14 @@ const answers: Answer[] = [
   },
 ];
 
-const interestOrder = ["dorm", "transfer", "report", "payment", "transport", "packing", "map", "course"];
+const interestOrder = ["report", "packing", "transport", "dorm", "payment", "course", "transfer"];
 const interestAnswers = interestOrder.map((id) => answers.find((item) => item.id === id)!).filter(Boolean);
 
-const fallbackPosts: StudentPost[] = [
-  { image: "/campus/sunrise.jpg", title: "晨光投稿位", quote: "这里将放一位同学与校园有关的一句话。", credit: "示例占位 · 等待学生投稿" },
-  { image: "/campus/north-living.jpg", title: "生活区投稿位", quote: "一张真实照片，配一段真实的校园记忆。", credit: "示例占位 · 等待学生投稿" },
-  { image: "/campus/moon-bridge.jpg", title: "晚风投稿位", quote: "投稿会先征得授权，再由内容组审核发布。", credit: "示例占位 · 等待学生投稿" },
+const campusStories: StudentPost[] = [
+  { image: "/campus/sunrise.jpg", title: "凌云楼晨光", quote: "天色从海边亮起来，主楼群也跟着醒了。", credit: "摄影：陈昊翔 · 学院官网校园风光" },
+  { image: "/campus/north-living.jpg", title: "北区日常", quote: "生活区不只是宿舍，也是新同学最先熟悉的校园一角。", credit: "摄影：刘康炜 · 学院官网校园风光" },
+  { image: "/campus/moon-bridge.jpg", title: "月夜与桥", quote: "晚风经过水面，校园在夜色里慢慢安静下来。", credit: "学院官网校园风光" },
+  { image: "/campus/campus-panorama.jpg", title: "校园全景", quote: "从远处先认得嘉园，再在日常里记住每一条路。", credit: "摄影：聂略韬 · 学院官网校园风光" },
 ];
 
 const gallery = [
@@ -142,7 +131,6 @@ export function HomeExperience() {
   const [selectedId, setSelectedId] = useState("dorm");
   const [searched, setSearched] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
-  const [posts, setPosts] = useState<StudentPost[]>(fallbackPosts);
 
   const selected = answers.find((item) => item.id === selectedId) ?? answers[0];
   const matches = useMemo(() => {
@@ -150,13 +138,6 @@ export function HomeExperience() {
     if (!needle) return [];
     return answers.filter((item) => [item.question, item.category, item.lead, ...item.keywords].join(" ").toLowerCase().includes(needle)).slice(0, 5);
   }, [query]);
-
-  useEffect(() => {
-    fetch("/content/student-gallery.md", { cache: "no-store" }).then((response) => response.ok ? response.text() : "").then((text) => {
-      const parsed = text.split(/\r?\n/).filter((line) => line.trim().startsWith("- ")).map((line) => line.trim().slice(2).split("|").map((part) => part.trim())).filter((parts) => parts.length >= 4).map(([image, title, quote, credit]) => ({ image, title, quote, credit }));
-      if (parsed.length) setPosts(parsed);
-    }).catch(() => undefined);
-  }, []);
 
   useEffect(() => {
     if (!modalOpen) return;
@@ -201,25 +182,23 @@ export function HomeExperience() {
 
       <section className="assistant-section" id="assistant"><div className="page-shell assistant-grid">
         <div className="assistant-copy"><p className="kicker">ASK THE HANDBOOK</p><h2>点击问题，<br />直接得到一张答案卡。</h2><p>每张卡先给往届真实方案，再给目前可执行的建议，最后说明 2026 仍需等待什么。交通问题会同时提供上一届接站与无接站时的推荐路线。</p><div className="assistant-orbit" aria-hidden="true"><span>问</span><i /><i /><i /></div></div>
-        <div className="question-console"><div className="console-top"><span><i /> 结构化问答在线</span><small>8 个新生高兴趣主题</small></div><form onSubmit={submit}><label htmlFor="question">你现在最想知道什么？</label><div className="search-box"><input id="question" value={query} onChange={(event) => { setQuery(event.target.value); setSearched(false); }} placeholder="例如：厦门北站怎么到学校？" /><button type="submit" aria-label="搜索">↗</button></div></form>
+        <div className="question-console"><div className="console-top"><span><i /> 结构化问答在线</span><small>7 个新生高频主题</small></div><form onSubmit={submit}><label htmlFor="question">你现在最想知道什么？</label><div className="search-box"><input id="question" value={query} onChange={(event) => { setQuery(event.target.value); setSearched(false); }} placeholder="例如：厦门北站怎么到学校？" /><button type="submit" aria-label="搜索">↗</button></div></form>
           <div className="prompt-chips">{interestAnswers.slice(0, 6).map((item) => <button key={item.id} onClick={() => openAnswer(item)}>{item.category}</button>)}</div>
-          {searched && query && <div className="match-panel">{matches.length ? matches.map((item) => <button key={item.id} onClick={() => openAnswer(item)}><span>{item.category}</span>{item.question}<i>→</i></button>) : <p>没有直接匹配。可以试试“宿舍、转专业、报到、缴费、交通、行李、地图”。</p>}</div>}
+          {searched && query && <div className="match-panel">{matches.length ? matches.map((item) => <button key={item.id} onClick={() => openAnswer(item)}><span>{item.category}</span>{item.question}<i>→</i></button>) : <p>没有直接匹配。可以试试“报到、行李、交通、宿舍、缴费、选课、转专业”。</p>}</div>}
         </div>
       </div></section>
 
       <section className="answer-section" id="answer-canvas"><div className="page-shell"><div className="answer-heading"><p className="kicker">INTEREST RADAR / 新生最关心</p><span>点击任一问题打开答案卡</span></div><div className="answer-title-row"><h2>{selected.question}</h2><span className="reference-pill">往届具体参考</span></div><p className="answer-lead">{selected.lead}</p><div className="interest-grid">{interestAnswers.map((item, index) => <button key={item.id} className={item.id === selected.id ? "active" : ""} onClick={() => openAnswer(item)}><span>0{index + 1}</span><strong>{item.category}</strong><small>{item.question}</small><i>↗</i></button>)}</div></div></section>
 
-      <section className="handbook-section" id="handbook"><div className="page-shell"><div className="section-intro"><div><p className="kicker">DORM FIRST KIT</p><h2>寝室准备，<br />只放真正相关的东西。</h2></div><p>尺寸、潮湿、安全和收纳属于同一个使用场景。证件照、分级考试和转专业不再混在这一栏。</p></div>
-        <div className="fact-grid dorm-facts"><article><span>1.9 × 0.9</span><h3>米</h3><p>上一届答疑中的床铺<br />实际可用参考尺寸</p></article><article><span>防潮</span><h3>优先</h3><p>透气床品、除湿袋<br />少量先备，到校再补</p></article><article><span>3C</span><h3>合格</h3><p>选择正规插排<br />不使用违规大功率电器</p></article><article><span>入住后</span><h3>再买</h3><p>床帘、收纳架等大件<br />先看实际空间和室友需求</p></article></div>
+      <section className="handbook-section" id="handbook"><div className="page-shell"><div className="section-intro"><div><p className="kicker">DORM FIRST KIT</p><h2>宿舍准备，<br />分三步就够了。</h2></div><p>先准备通用物品，到校确认床位后再补尺寸敏感的大件，入住当天完成设施检查。床铺实际可用尺寸可先按约 1.9m × 0.9m 参考。</p></div>
+        <div className="dorm-prep-grid"><article><span>01 · 出发前</span><h3>先带通用必需品</h3><ul><li>透气床品与少量防潮用品</li><li>洗漱用品、雨具和常用药</li><li>正规 3C 插排与充电设备</li></ul></article><article><span>02 · 看过床位后</span><h3>再买尺寸敏感物品</h3><ul><li>床帘、蚊帐和收纳架</li><li>大号置物柜或桌面收纳</li><li>与室友确认后再买共用品</li></ul></article><article><span>03 · 入住当天</span><h3>逐项检查并留痕</h3><ul><li>门锁、插座、空调与水龙头</li><li>床架、桌柜和墙面已有损坏</li><li>异常及时拍照并向宿管报修</li></ul></article></div>
       </div></section>
 
       <section className="campus-section" id="campus"><div className="page-shell"><div className="section-intro campus-intro"><div><p className="kicker">OFFICIAL CAMPUS VIEW</p><h2>学校官方风光，<br />先建立准确的校园印象。</h2></div><p>官方图片负责呈现校园全貌；学生投稿负责记录生活瞬间。两类内容会明确区分来源，不把投稿包装成学校宣传图。</p></div><div className="photo-grid">{gallery.map((photo, index) => <figure key={photo.src} className={`photo-${index + 1}`}><img src={photo.src} alt={photo.title} loading="lazy" /><figcaption><span>0{index + 1}</span><div><strong>{photo.title}</strong><small>{photo.credit} · 图片来源：学院官网</small></div></figcaption></figure>)}</div>
-        <div className="student-gallery-head"><div><p className="kicker">STUDENT SUBMISSIONS</p><h3>同学眼里的嘉园</h3></div><p>照片＋一句话＋署名方式＋授权范围，经内容组审核后加入滚动播放。</p></div><div className="student-strip"><div className="student-track">{[...posts, ...posts].map((post, index) => <figure key={`${post.title}-${index}`}><img src={post.image} alt={post.title} loading="lazy" /><figcaption><strong>{post.title}</strong><blockquote>“{post.quote}”</blockquote><small>{post.credit}</small></figcaption></figure>)}</div></div><p className="submission-note">投稿模块当前使用示例占位。正式开放前需确定投稿渠道、图片授权协议与审核负责人。</p>
+        <div className="student-gallery-head"><div><p className="kicker">CAMPUS MOMENTS</p><h3>嘉园里的四个瞬间</h3></div><p>以下内容直接维护在前端，图片与说明一一对应，不再使用重复投稿占位。</p></div><div className="student-strip"><div className="student-track">{campusStories.map((post) => <figure key={post.title}><img src={post.image} alt={post.title} loading="lazy" /><figcaption><strong>{post.title}</strong><blockquote>“{post.quote}”</blockquote><small>{post.credit}</small></figcaption></figure>)}</div></div><p className="submission-note">想分享你眼里的嘉园？可通过右下角“嘉庚小百科 + 学长咨询”联系投稿。</p>
       </div></section>
 
-      <section className="map-section"><div className="page-shell map-grid"><div className="map-visual" aria-hidden="true"><span>主楼群</span><i /><span>图书馆</span><i /><span>生活区</span><i /><span>校门</span></div><div><p className="kicker">VERIFIED CAMPUS MAP</p><h2>学生版地图，<br />准确比好看更重要。</h2><p>学校官网现有平面图发布于 2016 年，可作为底图，但不能直接宣称是最新版本。学生版将逐点核验教学楼、宿舍区、食堂、快递、校医院和校门入口。</p><ol><li><span>01</span>官方底图建立地点清单</li><li><span>02</span>两名同学实地核验位置与照片</li><li><span>03</span>标注核验日期后再公开</li></ol><a href="https://www.xujc.com/info/kx4yyd4o.html" target="_blank" rel="noreferrer">先查看学校官方平面图 ↗</a></div></div></section>
-
-      <section className="faq-section"><div className="page-shell faq-grid"><div className="faq-sticky"><p className="kicker">MOST INTERESTED</p><h2>新生最感兴趣的<br />八个问题。</h2><p>顺序按照宿舍、转专业、报到、费用、交通、行李、地图和选课排列。</p></div><div className="faq-list">{interestAnswers.map((item, index) => <details key={item.id}><summary><span>0{index + 1}</span><strong>{item.question}</strong><i>＋</i></summary><div><p>{item.lead}</p><button onClick={() => openAnswer(item)}>打开完整答案卡 →</button></div></details>)}</div></div></section>
+      <section className="faq-section"><div className="page-shell faq-grid"><div className="faq-sticky"><p className="kicker">MOST INTERESTED</p><h2>新生最关心的<br />七个问题。</h2><p>按照“到校前准备 → 报到入住 → 开学学习”的实际时间线重排，先解决眼前要做的事。</p></div><div className="faq-list">{interestAnswers.map((item, index) => <details key={item.id}><summary><span>0{index + 1}</span><strong>{item.question}</strong><i>＋</i></summary><div><p>{item.lead}</p><button onClick={() => openAnswer(item)}>打开完整答案卡 →</button></div></details>)}</div></div></section>
 
       <section className="sources-section" id="sources"><div className="page-shell"><div className="section-intro source-intro"><div><p className="kicker">SOURCE OF TRUTH</p><h2>校方系统，<br />已经单独整理成页面。</h2></div><p>综合教务、教学文件、校园服务、学工、邮件、就业、图书馆和教务部入口均按重要程度排列，并标明 HTTPS 或旧版 HTTP 限制。</p></div><a className="portal-cta" href="/school-sites"><span>打开校方网站导航</span><strong>12+ 个已核验入口</strong><i>↗</i></a></div></section>
 

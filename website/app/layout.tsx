@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { AdTicker } from "./AdTicker";
 import { AnalyticsBeacon } from "./AnalyticsBeacon";
 import { ConsultDockRefined } from "./ConsultDockRefined";
-import { RemoteGalleryBridge } from "./RemoteGalleryBridge";
 import "./globals.css";
 import "./title-fixes.css";
 import "./feature-additions.css";
@@ -34,5 +33,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="zh-CN"><body>{children}<RemoteGalleryBridge /><ConsultDockRefined /><AdTicker /><AnalyticsBeacon /></body></html>;
+  return <html lang="zh-CN"><body>{children}<ConsultDockRefined /><AdTicker /><AnalyticsBeacon /></body></html>;
 }
